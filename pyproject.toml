@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ran-agent-kit"
+version = "1.0.0"
+description = "Deterministic, offline-testable 3GPP/O-RAN multi-agent starter kit for RAN root-cause diagnosis, safe optimization, and energy saving."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "RAN Agent Kit Contributors" }]
+keywords = ["5g", "ran", "o-ran", "3gpp", "multi-agent", "telecom", "root-cause-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Telecommunications Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ran-agent-eval = "ran_kit.eval_harness:main"
+
+[tool.setuptools.packages.find]
+include = ["ran_kit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
